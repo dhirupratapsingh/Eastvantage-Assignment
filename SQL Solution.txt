@@ -1,0 +1,13 @@
+with cte as (
+select c.customer_id AS Customer, c.age AS Age, s.sales_id as sales_id
+FROM customers c
+JOIN sales s ON c.customer_id = s.customer_id
+WHERE c.age BETWEEN 18 AND 35
+)
+
+
+select Customer, Age,o.item_id as Item,sum(coalesce(o.quantity,0)) as Quantity
+from cte c join Orders o on c.sales_id= o.sales_id
+group by Customer,Age,Item
+having Quantity > 0
+order by Customer,Age,Item
